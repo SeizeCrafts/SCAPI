@@ -1,45 +1,56 @@
 
 #include <Geode/Geode.hpp>
-#include <SCAPI/SCAPI.hpp>
+
+#define GEODE_DEFINE_EVENT_EXPORTS
+#include <SCAPI.hpp>
 
 #include <string>
 
 using namespace geode::prelude;
 
+namespace {
+
+    std::string g_playerID;
+
+}
+
 $on_mod(Loaded) {
 
-    log::info("SeizeCrafts API loaded!");
+    log::info("SCAPI loaded!");
 
     // Load the saved Player ID.
-    std::string playerID =
-        Mod::get()->getSavedValue<std::string>(
-            "player-id",
-            ""
-        );
+    g_playerID = Mod::get()->getSavedValue<std::string>(
+        "player-id",
+        ""
+    );
 
-    // Generate an ID if this is the player's first time.
-    if (playerID.empty()) {
+    // Create an ID if this is a new player.
+    if (g_playerID.empty()) {
 
-        playerID = SCAPI::API::createPlayerID();
+        g_playerID = SCAPI::IDGenerator::generatePlayerID();
 
         Mod::get()->setSavedValue(
             "player-id",
-            playerID
+            g_playerID
         );
 
-        log::info("SCAPI Player Account created!");
+        log::info("Created SCAPI Player Account!");
 
     } else {
 
-        log::info("SCAPI Player Account loaded!");
+        log::info("Loaded existing SCAPI Player Account!");
 
     }
 
-    // Display the SCAPI version.
-    log::info(
-        "SCAPI Version: {}.{}.{}",
-        SCAPI::API::getVersionMajor(),
-        SCAPI::API::getVersionMinor(),
-        SCAPI::API::getVersionPatch()
-    );
+}
+
+// Public function that other mods can call.
+geode::Result<SCAPI::PlayerID> SCAPI::getPlayerID() {
+
+    if (g_playerID.empty()) {
+        return Err("SCAPI Player Account is not ready.");
+    }
+
+    return Ok(g_playerID);
+
 }
