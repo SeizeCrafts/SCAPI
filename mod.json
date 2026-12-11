@@ -1,0 +1,29 @@
+{
+  "geode": "6.1.0",
+  "gd": {
+    "ios": "2.2091",
+    "win": "2.2091",
+    "android": "2.2091"
+  },
+  "id": "areskai2026.scapi",
+  "name": "SeizeCrafts API",
+  "version": "v1.0.0",
+  "developer": "Areskai2026",
+  "dependencies": {
+    "dankmeme.globed2": {
+      "version": ">=2.3.1",
+      "required": true
+    }
+  },
+  "tags": [
+    "Online",
+    "API",
+    "Developer",
+    "Utility"
+  ],
+  "api": {
+    "headers": [
+      "include/SCAPI/**"
+    ]
+  }
+}
