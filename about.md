@@ -1,4 +1,4 @@
-# SeizeCrafts APIq
+# SeizeCrafts API
 A mod connecting multiplayer mods to globed.
 
 ## Dependencies
