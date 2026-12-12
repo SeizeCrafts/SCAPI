@@ -5,9 +5,11 @@
 #include <SCAPI/PlayerAPI.hpp>
 #include <SCAPI/IDGenerator.hpp>
 
+#include <string>
+
 using namespace geode::prelude;
 
-// Load the saved ID, or create one if it doesn't exist.
+// Gets the saved Player ID, or creates one.
 static std::string getOrCreatePlayerID() {
     auto id = Mod::get()->getSavedValue<std::string>(
         "player-id", ""
@@ -24,12 +26,12 @@ static std::string getOrCreatePlayerID() {
     return id;
 }
 
-// Public function available to other mods.
+// Public API function for other mods.
 geode::Result<std::string> SCAPI::getPlayerID() {
     return geode::Ok(getOrCreatePlayerID());
 }
 
-// Initialize SCAPI.
+// Runs when SCAPI loads.
 $on_mod(Loaded) {
     getOrCreatePlayerID();
 
