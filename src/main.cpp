@@ -24,7 +24,10 @@ static std::string getOrCreatePlayerID() {
 
     return id;
 }
-
+// Public API implementation for other mods.
+geode::Result<std::string> SCAPI::getPlayerID() {
+    return geode::Ok(getOrCreatePlayerID());
+}
 // Runs when SCAPI loads.
 $on_mod(Loaded) {
     auto id = getOrCreatePlayerID();
