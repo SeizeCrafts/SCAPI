@@ -33,7 +33,8 @@ geode::Result<std::string> SCAPI::getPlayerID() {
 
 // Runs when SCAPI loads.
 $on_mod(Loaded) {
-    getOrCreatePlayerID();
+    auto id = getOrCreatePlayerID();
 
     log::info("SCAPI Player API initialized!");
+    log::info("Your Player ID: {}", id);
 }
