@@ -14,7 +14,15 @@ ID.
 This mod connects mods(like VS SeizeCrafts) to globed servers for multiplayer features(Vs mode, editor collab, etc.).
 
 ## Special Thanks
+By The Way!
 - Thanks To “PheePheee” For Encouraging Me And My Mod.
 - Thanks [@Chested](https://www.youtube.com/@Chested) For A Mod Logo Idea.
 - Thanks [@Mxss_xp](https://www.youtube.com/@Mxss_xp) For... Existing 😂
-- Thanks [Geode Team](https://geode-sdk.org) For Creating This Masterpiec(Geode).
+- Thanks [Geode Team](https://geode-sdk.org) For Creating This Masterpiece(Geode).
+
+## Other Mods
+- SeizeCrafts Mod is the reason we have this mod.
+- Icon Gradients
+this is a HIGHLY recommended mod if you want more icon customization.
+- Tinker
+Easier Editor? Right here bro.
