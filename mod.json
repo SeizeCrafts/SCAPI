@@ -16,6 +16,11 @@
       "required": true
     }
   },
+  "links": {
+    "homepage": "https://seizecrafts.github.io/SCAPI/",
+    "source": "https://github.com/SeizeCrafts/SCAPI/",
+    "community": "https://discord.gg/zTVwNPdf7"
+  },
   "tags": [
     "Online",
     "API",
