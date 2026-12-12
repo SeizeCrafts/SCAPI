@@ -10,22 +10,44 @@ on:
 
 jobs:
   build:
-    name: Build for ${{ matrix.target }}
-    runs-on: ubuntu-latest
-
     strategy:
       fail-fast: false
       matrix:
-        target:
-          - windows
-          - android
-          - ios
+        include:
+          - name: Windows
+            os: windows-latest
+            target: Win64
+          - name: Android
+            os: ubuntu-latest
+            target: Android64
+          - name: iOS
+            os: macos-latest
+            target: iOS
+
+    name: Build ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Build Geode mod
+      - name: Build SCAPI
         uses: geode-sdk/build-geode-mod@main
         with:
           target: ${{ matrix.target }}
+          combine: true
+
+  package:
+    name: Combine SCAPI builds
+    runs-on: ubuntu-latest
+    needs: build
+
+    steps:
+      - name: Combine builds
+        uses: geode-sdk/build-geode-mod/combine@main
+        id: combine
+
+      - name: Upload SCAPI
+        uses: actions/upload-artifact@v4
+        with:
+          name: SCAPI
+          path: ${{ steps.combine.outputs.build-output }}
