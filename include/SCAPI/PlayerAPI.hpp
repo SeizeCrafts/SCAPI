@@ -1,4 +1,3 @@
-
 #pragma once
 
 #include <Geode/loader/EventExport.hpp>
@@ -11,7 +10,7 @@ namespace SCAPI {
     GEODE_EVENT_EXPORT(
         geode::Result<std::string>,
         getPlayerID,
-        (),
+        ()
         ()
     );
 }

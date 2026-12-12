@@ -8,9 +8,8 @@
 
 using namespace geode::prelude;
 
-// Gets the saved Player ID, or creates one.
 static std::string getOrCreatePlayerID() {
-    auto id = Mod::get()->getSavedValue<std::string>(
+    auto id = Mod::get()->getSaveValue<std::string>(
         "player-id", ""
     );
 
@@ -21,14 +20,13 @@ static std::string getOrCreatePlayerID() {
             "player-id", id
         );
     }
-
     return id;
 }
-// Public API implementation for other mods.
+
 geode::Result<std::string> SCAPI::getPlayerID() {
     return geode::Ok(getOrCreatePlayerID());
 }
-// Runs when SCAPI loads.
+
 $on_mod(Loaded) {
     auto id = getOrCreatePlayerID();
 
