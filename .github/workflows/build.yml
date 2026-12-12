@@ -10,38 +10,39 @@ on:
 jobs:
   build:
     name: Build ${{ matrix.config.name }}
-    runs-on: ${{ matrix.config.os }}
+    runs-on: ubuntu-latest
 
     strategy:
       fail-fast: false
       matrix:
         config:
           - name: Windows
-            os: windows-latest
-            target: Win64
+            target: win
 
           - name: Android
-            os: ubuntu-latest
-            target: Android64
+            target: android64
 
           - name: iOS
-            os: ubuntu-latest
-            target: iOS
+            target: ios
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Build SCAPI
-        id: build
-        uses: geode-sdk/build-geode-mod@main
+      - name: Build with Geode Docker
+        uses: geode-sdk/build-geode-mod-docker@v1
         with:
           target: ${{ matrix.config.target }}
-          combine: true
           sdk: given
+          upload: true
 
-      - name: Upload build
-        uses: actions/upload-artifact@v4
+  merge:
+    name: Merge Builds
+    runs-on: ubuntu-latest
+    needs: build
+
+    steps:
+      - name: Merge Platform Builds
+        uses: geode-sdk/build-geode-mod-docker/merge@v1
         with:
-          name: SCAPI-${{ matrix.config.name }}
-          path: ${{ steps.build.outputs.build-output }}/*.geode
+          upload: true
