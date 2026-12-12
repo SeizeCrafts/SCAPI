@@ -7,5 +7,6 @@
 #define MY_MOD_ID "areskai2026.scapi"
 
 namespace SCAPI {
-    geode::Result<std::string> getPlayerID();
+    inline geode::Result<std::string> getPlayerID()
+        GEODE_EVENT_EXPORT(&getPlayerID, ());
 }
