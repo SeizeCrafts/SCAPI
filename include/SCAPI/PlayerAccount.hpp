@@ -1,27 +1,21 @@
-
 #pragma once
 
-#include "IDs.hpp"
-
-#include <string>
+#include <SCAPI/IDs.hpp>
 
 namespace SCAPI {
 
     class PlayerAccount {
-    private:
-        PlayerID m_playerID;
-
     public:
-        PlayerAccount(const PlayerID& playerID)
-            : m_playerID(playerID) {}
+          
+           PlayerAccount(const PlayerID& id)
+              : m_playerID(id) {}
 
-        const PlayerID& getPlayerID() const {
-            return m_playerID;
-        }
+              const PlayerID& getPlayerID() const {
+                return m_playerID;
+              }
 
-        bool isValid() const {
-            return !m_playerID.empty();
-        }
+              private:
+
+              PlayerID m_playerID;
     };
-
 }
