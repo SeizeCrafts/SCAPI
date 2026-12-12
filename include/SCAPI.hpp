@@ -1,7 +1,3 @@
 #pragma once
 
-#include <SCAPI/IDs.hpp>
-#include <SCAPI/IDGenerator.hpp>
-#include <SCAPI/PlayerAccount.hpp>
-#include <SCAPI/PlayerAccountManager>
-#include <SCAPI/PlayerAPI.hpp>
+#include <SCAPI/SCAPI.hpp>
