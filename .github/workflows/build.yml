@@ -10,7 +10,16 @@ on:
 
 jobs:
   build:
+    name: Build for ${{ matrix.target }}
     runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        target:
+          - windows
+          - android
+          - ios
 
     steps:
       - name: Checkout repository
@@ -19,4 +28,4 @@ jobs:
       - name: Build Geode mod
         uses: geode-sdk/build-geode-mod@main
         with:
-          target: ios
+          target: ${{ matrix.target }}
