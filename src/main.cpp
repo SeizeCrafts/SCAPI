@@ -1,6 +1,6 @@
-#include <Geode/Geode.hpp>
-
 #define GEODE_DEFINE_EVENT_EXPORTS
+
+#include <Geode/Geode.hpp>
 #include <SCAPI/PlayerAPI.hpp>
 #include <SCAPI/IDGenerator.hpp>
 
