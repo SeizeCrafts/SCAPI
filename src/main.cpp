@@ -1,4 +1,3 @@
-
 #include <Geode/Geode.hpp>
 
 #define GEODE_DEFINE_EVENT_EXPORTS
@@ -24,11 +23,6 @@ static std::string getOrCreatePlayerID() {
     }
 
     return id;
-}
-
-// Public API function for other mods.
-geode::Result<std::string> SCAPI::getPlayerID() {
-    return geode::Ok(getOrCreatePlayerID());
 }
 
 // Runs when SCAPI loads.
