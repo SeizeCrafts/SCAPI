@@ -9,6 +9,7 @@
   "name": "SeizeCrafts API",
   "version": "v1.0.0",
   "developer": "Areskai2026",
+  "description": "An API For Multiplayer Mods."
   "dependencies": {
     "dankmeme.globed2": {
       "version": ">=2.3.1",
