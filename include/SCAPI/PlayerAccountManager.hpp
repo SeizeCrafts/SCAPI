@@ -1,38 +1,38 @@
-
 #pragma once
 
-#include "PlayerAccount.hpp"
-#include "IDGenerator.hpp"
-
-#include <string>
+#include <SCAPI/PlayerAccount.hpp>
+#include <optional>
 
 namespace SCAPI {
 
     class PlayerAccountManager {
+        public: 
+    bool hasAccount() const {
+        return m_account.has_value();
+    }
+
+    void createNewAccount(const PlayerID& id) {
+        m_account.emplace(id);
+    }
+
+    PlayerAccount* getAccount() {
+        if (!hasAccount()) {
+            return nullptr
+        }
+
+        return &m_account.value();
+    }
+
+    const PlayerAccount* getAccount() const {
+        if (!hasAccount()) {
+            return nullptr;
+        }
+
+        return &m_account.value();
+    }
+
     private:
-        PlayerAccount m_account;
 
-    public:
-        explicit PlayerAccountManager(const PlayerID& playerID)
-            : m_account(playerID) {}
-
-        const PlayerAccount& getAccount() const {
-            return m_account;
-        }
-
-        const PlayerID& getPlayerID() const {
-            return m_account.getPlayerID();
-        }
-
-        bool hasAccount() const {
-            return m_account.isValid();
-        }
-
-        static PlayerAccountManager createNewAccount() {
-            PlayerID newID = IDGenerator::generatePlayerID();
-
-            return PlayerAccountManager(newID);
-        }
+    std::optional<PlayerAccount> m_account;
     };
-
 }
