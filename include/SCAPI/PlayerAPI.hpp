@@ -8,7 +8,7 @@
 
 namespace SCAPI {
 
-inline geode::Result<std::string> getPlayerId()
+inline geode::Result<std::string> getPlayerID()
 GEODE_EVENT_EXPORT(&getPlayerID, ());
 
 }
