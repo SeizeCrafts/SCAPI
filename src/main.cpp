@@ -9,7 +9,7 @@
 using namespace geode::prelude;
 
 static std::string getOrCreatePlayerID() {
-    auto id = Mod::get()->getSaveValue<std::string>(
+    auto id = Mod::get()->getSavedValue<std::string>(
         "player-id", ""
     );
 
